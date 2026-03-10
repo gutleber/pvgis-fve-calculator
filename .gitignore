@@ -1,0 +1,105 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# IDE & Editor Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+.settings/
+*.sublime-project
+*.sublime-workspace
+.atom/
+.history/
+
+# OS Files
+Thumbs.db
+*.log
+.env
+.env.local
+
+# IDE specific
+.vim/
+.emacs.d/
+*.iml
+
+# Temporary Files
+*.tmp
+*.bak
+*.backup
+*~
+.~*
+
+# Build Files
+*.o
+*.a
+*.lib
+
+# Node (in case future web enhancements)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Excel Files
+*.xlsx
+*.xls
+~$*.xlsx
+~$*.xls
+
+# Archive Files
+*.zip
+*.tar.gz
+*.rar
+
+# Claude Code
+.claude/
+
+# OS specific
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Database Files
+*.db
+*.sqlite
+*.sqlite3

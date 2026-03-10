@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PVGIS Peak Power Kalkulačka pre LONGi Hi-MO6 LR7-54HVB 438W</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .calculator-container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .input-section h2,
+        .output-section h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .panel-specs {
+            background: #e6f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #3182ce;
+        }
+
+        .panel-specs h3 {
+            color: #2c5282;
+            margin-bottom: 15px;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .input-group input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input[type="number"]:focus {
+            outline: none;
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .custom-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-left: 30px;
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .custom-inputs.active {
+            opacity: 1;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #48bb78, #38a169);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(72, 187, 120, 0.3);
+        }
+
+        .result-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        .details-card,
+        .comparison-card,
+        .pvgis-card {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .details-card h3,
+        .comparison-card h3,
+        .pvgis-card h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .formula {
+            font-family: 'Courier New', monospace;
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .positive {
+            color: #38a169;
+        }
+
+        .negative {
+            color: #e53e3e;
+        }
+
+        .pvgis-section {
+            background: #f0f8ff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            border: 2px solid #3182ce;
+        }
+
+        .pvgis-section h2 {
+            color: #2c5282;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .step-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            background: #3182ce;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .step-card h3 {
+            color: #2c5282;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            background: #fef5e7;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f6ad55;
+            margin: 15px 0;
+        }
+
+        .roi-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .roi-section h2 {
+            color: white;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .roi-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .roi-inputs {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .roi-results {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .roi-input-group {
+            margin-bottom: 15px;
+        }
+
+        .roi-input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .roi-input-group input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 0.9rem;
+        }
+
+        .roi-result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .roi-result-item:last-child {
+            border-bottom: none;
+        }
+
+        .roi-value {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .roi-highlight {
+            font-size: 1.3rem;
+            color: #ffd700;
+        }
+
+        .yearly-breakdown {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .breakdown-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .breakdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .breakdown-item h4 {
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .breakdown-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .notes {
+            background: #edf2f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .notes h3 {
+            color: #4a5568;
+            margin-bottom: 15px;
+        }
+
+        .notes ul {
+            padding-left: 20px;
+        }
+
+        .notes li {
+            margin-bottom: 8px;
+            color: #718096;
+        }
+
+        @media (max-width: 768px) {
+            .calculator-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .custom-inputs {
+                grid-template-columns: 1fr;
+                margin-left: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔋 PVGIS Peak Power Kalkulačka</h1>
+            <p>Pre fotovoltaické panely LONGi Hi-MO6 LR7-54HVB 438W</p>
+        </div>
+
+        <div class="calculator-container">
+            <div class="calculator-grid">
+                <!-- Vstupná sekcia -->
+                <div class="input-section">
+                    <h2>
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path
+                                d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z" />
+                        </svg>
+                        Vstupné parametre
+                    </h2>
+
+                    <div class="panel-specs">
+                        <h3>📋 LONGi Hi-MO6 LR7-54HVB Špecifikácie</h3>
+                        <div class="specs-grid">
+                            <div><strong>Dĺžka:</strong> 1,800 m</div>
+                            <div><strong>Šírka:</strong> 1,134 m</div>
+                            <div><strong>Plocha:</strong> 2,041 m²</div>
+                            <div><strong>Max. účinnosť:</strong> 22,8%</div>
+                            <div><strong>Výkon (Pmax):</strong> 438W (0~+3%)</div>
+                            <div><strong>Technológia:</strong> HPBC 2.0</div>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="panelCount">Počet panelov:</label>
+                        <input type="number" id="panelCount" value="30" min="1" max="1000">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="efficiency">Účinnosť panela (%):</label>
+                        <input type="number" id="efficiency" value="22.8" min="15" max="30" step="0.1">
+                        <small style="color: #718096;">Hi-MO6 LR7-54HVB 438W: Max 22,8%</small>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="useCustom">
+                        <label for="useCustom">Vlastné rozmery panela</label>
+                    </div>
+
+                    <div class="custom-inputs" id="customInputs">
+                        <div class="input-group">
+                            <label for="customLength">Dĺžka (m):</label>
+                            <input type="number" id="customLength" value="1.8" step="0.001">
+                        </div>
+                        <div class="input-group">
+                            <label for="customWidth">Šírka (m):</label>
+                            <input type="number" id="customWidth" value="1.134" step="0.001">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Výstupná sekcia -->
+                <div class="output-section">
+                    <h2>
+                        <svg class="icon" viewBox="0 0 24 24">
+                            <path
+                                d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.48 2.54l2.6 1.53c.56-1.24.88-2.62.88-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.06.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z" />
+                        </svg>
+                        Výsledky výpočtu
+                    </h2>
+
+                    <div class="result-card">
+                        <div class="result-title">
+                            ⚡ Peak Power
+                        </div>
+                        <div class="result-item">
+                            <span>Na jeden panel:</span>
+                            <span class="result-value" id="singlePanelPower">0.480 kWp</span>
+                        </div>
+                        <div class="result-item">
+                            <span>Celkovo (<span id="totalPanelsDisplay">1</span> panelov):</span>
+                            <span class="result-value" id="totalPower">0.480 kWp</span>
+                        </div>
+                    </div>
+
+                    <div class="details-card">
+                        <h3>🔍 Detaily výpočtu</h3>
+                        <div class="detail-row">
+                            <span>Vzorec:</span>
+                            <span>1 kW/m² × Plocha × Účinnosť / 100</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Plocha jedného panela:</span>
+                            <span id="panelArea">2.041 m²</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Celková plocha:</span>
+                            <span id="totalArea">2.041 m²</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Účinnosť:</span>
+                            <span id="efficiencyDisplay">22.8%</span>
+                        </div>
+                        <div class="formula" id="formulaDisplay">
+                            1 × 2.041 × 22.8 / 100 = 0.480 kWp
+                        </div>
+                    </div>
+
+                    <div class="comparison-card">
+                        <h3>📊 Porovnanie s výrobcom</h3>
+                        <div class="detail-row">
+                            <span>Výrobca udáva:</span>
+                            <span>438W (0.438 kWp)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Váš výpočet:</span>
+                            <span id="calculatedWatts">480W (0.480 kWp)</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Rozdiel:</span>
+                            <span id="difference" class="positive">0.0%</span>
+                        </div>
+                    </div>
+
+                    <div class="pvgis-card">
+                        <h3>🎯 Pre PVGIS kalkulátor</h3>
+                        <p>Zadajte do PVGIS:</p>
+                        <div class="formula" id="pvgisValue">
+                            Installed peak PV power: 0.480 kWp
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Návratnosť investície -->
+        <div class="roi-section">
+            <h2>💰 Návratnosť investície (ROI)</h2>
+
+            <div class="roi-grid">
+                <div class="roi-inputs">
+                    <h3 style="margin-bottom: 20px;">📊 Vstupné údaje</h3>
+
+                    <div class="roi-input-group">
+                        <label for="systemCost">Celkové náklady systému (€):</label>
+                        <input type="number" id="systemCost" value="16872" min="0" step="100">
+                        <small style="color: rgba(255, 255, 255, 0.7);">Vrátane PV panelov, invertora, montáže a 2x Luna 2000-7E1 batérií</small>
+                    </div>
+
+                    <div class="roi-input-group">
+                        <label for="electricityPrice">Cena elektriny (€/kWh):</label>
+                        <input type="number" id="electricityPrice" value="0.202" min="0" step="0.0001">
+                    </div>
+
+                    <div class="roi-input-group">
+                        <label for="yearlyProduction">Ročná produkcia (kWh):</label>
+                        <input type="number" id="yearlyProduction" value="10300" min="0" step="10">
+                    </div>
+
+                    <div class="roi-input-group">
+                        <label for="priceIncrease">Nárast ceny elektriny (%/rok):</label>
+                        <input type="number" id="priceIncrease" value="5" min="0" max="20" step="0.5">
+                    </div>
+
+                    <div class="roi-input-group">
+                        <label for="degradation">Degradácia panelov (%/rok, roky 2-25):</label>
+                        <input type="number" id="degradation" value="0.4" min="0" max="2" step="0.05">
+                    </div>
+
+                    <div class="roi-input-group">
+                        <label for="maintenanceCost">Ročné náklady na údržbu (€):</label>
+                        <input type="number" id="maintenanceCost" value="50" min="0" step="10">
+                    </div>
+
+                    <hr style="margin: 20px 0; border: none; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+
+                    <h3 style="margin-bottom: 20px; margin-top: 20px;">🏠 Spotreba domácnosti</h3>
+
+                    <div class="roi-input-group">
+                        <label for="annualConsumption">Ročná spotreba (kWh/rok):</label>
+                        <input type="number" id="annualConsumption" value="8000" min="0" step="100">
+                    </div>
+
+                    <div class="roi-input-group">
+                        <label for="feedInTariff">Tarifa za kúp (€/kWh):</label>
+                        <input type="number" id="feedInTariff" value="0.0522" min="0" step="0.0001">
+                        <small style="color: rgba(255, 255, 255, 0.7);">Pre presahu (feed-in tariff) - CENAFVE podľa OKTE</small>
+                    </div>
+                </div>
+
+                <div class="roi-results">
+                    <h3 style="margin-bottom: 20px;">📈 Výsledky</h3>
+
+                    <div class="roi-result-item">
+                        <span>Ročné úspory (1. rok):</span>
+                        <span class="roi-value" id="firstYearSavings">1,753.06 €</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Čistý ročný zisk (1. rok):</span>
+                        <span class="roi-value" id="firstYearProfit">1,703.06 €</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Doba návratnosti:</span>
+                        <span class="roi-value roi-highlight" id="paybackTime">5.5 rokov</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>ROI za 25 rokov:</span>
+                        <span class="roi-value roi-highlight" id="totalROI">839%</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Celkové úspory za 25 rokov:</span>
+                        <span class="roi-value roi-highlight" id="totalSavings">79,552 €</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Čistý zisk za 25 rokov:</span>
+                        <span class="roi-value roi-highlight" id="netProfit">69,650 €</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roi-grid" style="margin-top: 30px;">
+                <div class="roi-results">
+                    <h3 style="margin-bottom: 20px;">🏠 Pokrytie spotreby</h3>
+
+                    <div class="roi-result-item">
+                        <span>Pokrytie spotreby (%):</span>
+                        <span class="roi-value roi-highlight" id="coveragePercentage">128%</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Spotreba pokrytá FV (kWh):</span>
+                        <span class="roi-value" id="coveredConsumption">8,000 kWh</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Ďalšia potrebná spotreba (kWh):</span>
+                        <span class="roi-value" id="supplementalConsumption">0 kWh</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Presah výroby (kWh):</span>
+                        <span class="roi-value" id="excessProduction">2,300 kWh</span>
+                    </div>
+
+                    <hr style="margin: 15px 0; border: none; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+
+                    <div class="roi-result-item">
+                        <span>Úspory z pokrytia (€/rok):</span>
+                        <span class="roi-value positive" id="savingsFromCoverage">1,616 €</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Náklady na presahu (€/rok):</span>
+                        <span class="roi-value" id="gridCostSupplemental">0 €</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span>Príjem z predaja (€/rok):</span>
+                        <span class="roi-value positive" id="feedInRevenue">115 €</span>
+                    </div>
+
+                    <hr style="margin: 15px 0; border: none; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+
+                    <div class="roi-result-item">
+                        <span>Čistý príjem FV (1. rok):</span>
+                        <span class="roi-value roi-highlight" id="netIncomeFirstYear">1,731 €</span>
+                    </div>
+                </div>
+
+                <div class="roi-results">
+                    <h3 style="margin-bottom: 20px;">📊 Analýza energetickej bilancie</h3>
+
+                    <div class="roi-result-item">
+                        <span><strong>Ročná produkcia FV:</strong></span>
+                        <span class="roi-value" id="totalProductionDisplay">10,300 kWh</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span><strong>Ročná spotreba domu:</strong></span>
+                        <span class="roi-value" id="totalConsumptionDisplay">8,000 kWh</span>
+                    </div>
+
+                    <div class="roi-result-item">
+                        <span><strong>Pomer produkcia/spotreba:</strong></span>
+                        <span class="roi-value" id="productionConsumptionRatio">1.29</span>
+                    </div>
+
+                    <hr style="margin: 15px 0; border: none; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+
+                    <div style="background: rgba(255, 255, 255, 0.1); padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <p style="margin-bottom: 10px;"><strong>Energetická bilancia v 1. roku:</strong></p>
+                        <div class="roi-result-item">
+                            <span>Kúpené z siete:</span>
+                            <span id="gridPurchased">0 kWh</span>
+                        </div>
+                        <div class="roi-result-item">
+                            <span>Predané do siete:</span>
+                            <span id="gridSold">2,300 kWh</span>
+                        </div>
+                        <div class="roi-result-item">
+                            <span>Netto s sieťou:</span>
+                            <span id="netGrid">-2,300 kWh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="yearly-breakdown">
+                <h3>📅 Rozloženie podľa rokov</h3>
+                <div class="breakdown-grid">
+                    <div class="breakdown-item">
+                        <h4>Roky 1-5</h4>
+                        <div class="breakdown-value" id="years1to5">1,871 €</div>
+                        <small>Priemerné ročné úspory</small>
+                    </div>
+                    <div class="breakdown-item">
+                        <h4>Roky 6-10</h4>
+                        <div class="breakdown-value" id="years6to10">2,354 €</div>
+                        <small>Priemerné ročné úspory</small>
+                    </div>
+                    <div class="breakdown-item">
+                        <h4>Roky 11-15</h4>
+                        <div class="breakdown-value" id="years11to15">2,961 €</div>
+                        <small>Priemerné ročné úspory</small>
+                    </div>
+                    <div class="breakdown-item">
+                        <h4>Roky 16-20</h4>
+                        <div class="breakdown-value" id="years16to20">3,723 €</div>
+                        <small>Priemerné ročné úspory</small>
+                    </div>
+                    <div class="breakdown-item">
+                        <h4>Roky 21-25</h4>
+                        <div class="breakdown-value" id="years21to25">4,680 €</div>
+                        <small>Priemerné ročné úspory</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PVGIS Návod -->
+        <div class="pvgis-section">
+            <h2>🌐 Ako použiť PVGIS kalkulátor</h2>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Prístup na PVGIS</h3>
+                    <p>Choďte na:<br>
+                        <strong>re.jrc.ec.europa.eu/pvg_tools/en/tools.html</strong>
+                    </p>
+                    <p>Vyberte <strong>"Grid-connected PV"</strong></p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Výber lokality</h3>
+                    <p>• Kliknite na mapu (Bratislava, SK)<br>
+                        • Alebo zadajte súradnice:<br>
+                        <strong>48.1486° N, 17.1077° E</strong>
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Nastavenie systému</h3>
+                    <p>• Peak Power: <strong id="pvgisPower">0.480 kWp</strong><br>
+                        • System losses: <strong>14%</strong><br>
+                        • Mounting: <strong>Free-standing</strong></p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Orientácia panelov</h3>
+                    <p>• Sklon (Slope): <strong>35-40°</strong><br>
+                        • Azimut: <strong>180°</strong> (juh)<br>
+                        • Database: <strong>PVGIS-SARAH2</strong></p>
+                </div>
+            </div>
+
+            <div class="highlight">
+                <h3>📈 Očakávané výsledky pre Bratislavu:</h3>
+                <p>• <strong>Špecifická produkcia:</strong> 1100-1200 kWh/kWp/rok<br>
+                    • <strong>Panel 438W:</strong> ~482-526 kWh/rok<br>
+                    • <strong>Solárne žiarenie:</strong> ~1200-1300 kWh/m²/rok</p>
+            </div>
+        </div>
+
+        <div class="notes">
+            <h3>📝 Dôležité poznámky k návratnosti:</h3>
+            <ul>
+                <li><strong>Cena systému:</strong> Zahŕňa panely (LONGi Hi-MO6 30× 438W), invertor, montáž, povolenia a 2x Huawei Luna 2000-7E1 batérie (13,8 kWh celkom)</li>
+                <li><strong>Ročná produkcia:</strong> Automaticky sa prepočíta z PVGIS hodnôt (1200 kWh/kWp pre
+                    Bratislavu)</li>
+                <li><strong>Degradácia:</strong> Špecifikácia panelu 0,4%/rok (roky 2-25). LONGi Hi-MO6 garantuje max. 0,4%/rok degradácie</li>
+                <li><strong>Nárast cien elektriny:</strong> Historicky 3-7% ročne, v kalkulácii 5%</li>
+                <li><strong>Údržba:</strong> Čistenie, kontroly, možná výmena invertora po 10-15 rokoch</li>
+                <li><strong>Dotácie:</strong> V kalkulácii nie sú zahrnuté štátne dotácie, ktoré môžu skrátiť návratnosť
+                </li>
+                <li><strong>Daňové úľavy:</strong> Možné odpočty z dane pre obnoviteľné zdroje energie</li>
+            </ul>
+        </div>
+
+        <div class="notes">
+            <h3>📝 Technické poznámky:</h3>
+            <ul>
+                <li>Vzorec počíta s štandardnými testovacími podmienkami (STC): 1000 W/m², 25°C</li>
+                <li>Skutočný výkon môže byť ovplyvnený teplotou, zaťažením a kvalitou výroby</li>
+                <li>Účinnosť panelu Hi-MO6 LR7-54HVB 438W: Max. 22,8% (podľa špecifikácií)</li>
+                <li>Tolerancia výkonu: 0~+3%, znamená Pmax 438W až 451W podľa výrobného balíka</li>
+                <li>Výrobcami udávaný výkon už zahŕňa všetky výrobné tolerancie</li>
+                <li>PVGIS poskytuje presné odhady na základe satelitných dát pre vašu lokalitu</li>
+            </ul>
+        </div>
+
+        <div class="notes" style="background: #fff5e6; border-left: 4px solid #f6ad55;">
+            <h3>💡 Výpočet Tarify CENAFVE Podľa OKTE</h3>
+            <p><strong>Výpočet ceny za dodávku elektrickej energie do siete (CENAFVE):</strong></p>
+            <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0; font-family: monospace; font-size: 0.9rem;">
+                <strong>CENAFVE_ročná = OKTEBL_ročná − 29,90 EUR/MWh</strong>
+            </div>
+
+            <p><strong>Kde:</strong></p>
+            <ul>
+                <li><strong>OKTEBL_ročná</strong> = Ročný vážený priemer mesačných cien na slovenskom dennom trhu (SK), vypočítaný ako:<br>
+                    <div style="margin-left: 20px; margin-top: 10px; background: #f0f0f0; padding: 10px; border-radius: 5px; font-family: monospace;">
+                        OKTEBL_ročná = Σ(OKTEBL_m × Qm) / ΣQm
+                    </div>
+                </li>
+                <li><strong>OKTEBL_m</strong> = Priemerná cena denného trhu za mesiac <strong>iba počas periód 36–68</strong> (09:00 až 17:00)<br>
+                    <em>Tieto periódy sú určené pre výrobu solárnej energie</em></li>
+                <li><strong>Qm</strong> = Celkový objem dodávky elektrickej energie v danom mesiaci</li>
+                <li><strong>−29,90 EUR/MWh</strong> = Legislatívny odpočet na obnoveného energiu podľa zákona</li>
+            </ul>
+
+            <p style="margin-top: 20px; background: #e6f3ff; padding: 12px; border-radius: 8px;"><strong>📈 Aktuálny Výpočet (február–marec 2026):</strong></p>
+            <ul>
+                <li><strong>OKTEBL_ročná:</strong> 82,14 EUR/MWh (priemer z periód 09:00–17:00)</li>
+                <li><strong>CENAFVE:</strong> 82,14 − 29,90 = <strong>52,24 EUR/MWh</strong></li>
+                <li><strong>CENAFVE (v €/kWh):</strong> <strong>0,0522 €/kWh</strong></li>
+            </ul>
+
+            <p style="margin-top: 15px;"><strong>ℹ️ Poznámka:</strong> Tarifa je vypočítaná na základe skutočných trhových dát zo Slovenskej elektrizačnej prevádzkovateľskej spoločnosti (SEPS). Aktualizujte ju podľa najnovších OKTE dát zo vzorka <em>Prehlad_DT_[dátum].xlsx</em>.</p>
+
+            <p style="margin-top: 15px; background: #f0f0f0; padding: 12px; border-radius: 8px;"><strong>📋 Špecifikácia panelu:</strong> LONGi Hi-MO6 LR7-54HVB<br>
+            • Pmax: 438W (tolerancia 0~+3%, t.j. 438-451W)<br>
+            • Max. účinnosť: 22,8%<br>
+            • Degradácia: 0,4%/rok (roky 2-25)<br>
+            • Technológia: HPBC 2.0</p>
+
+            <p style="margin-top: 15px; background: #e6f3ff; padding: 12px; border-radius: 8px;"><strong>🔋 Špecifikácia batérií:</strong> 2x Huawei Luna 2000-7E1<br>
+            • Kapacita: 2 × 6,9 kWh = 13,8 kWh celkom<br>
+            • Typ: LiFePO₄ (Lithium Iron Phosphate)<br>
+            • Cykly: 6 000+ cyklov s 100% vybítím<br>
+            • Teplota: -20°C až +55°C<br>
+            • Odhad nákladov: €8,200 (pri €4,100/modul)<br>
+            • Životnosť: 10-15+ rokov</p>
+        </div>
+    </div>
+
+    <script>
+        // Získanie referencií na elementy
+        const panelCountInput = document.getElementById('panelCount');
+        const efficiencyInput = document.getElementById('efficiency');
+        const useCustomCheckbox = document.getElementById('useCustom');
+        const customInputs = document.getElementById('customInputs');
+        const customLengthInput = document.getElementById('customLength');
+        const customWidthInput = document.getElementById('customWidth');
+
+        // ROI elementy
+        const systemCostInput = document.getElementById('systemCost');
+        const electricityPriceInput = document.getElementById('electricityPrice');
+        const yearlyProductionInput = document.getElementById('yearlyProduction');
+        const priceIncreaseInput = document.getElementById('priceIncrease');
+        const degradationInput = document.getElementById('degradation');
+        const maintenanceCostInput = document.getElementById('maintenanceCost');
+
+        // Spotreba domácnosti
+        const annualConsumptionInput = document.getElementById('annualConsumption');
+        const feedInTariffInput = document.getElementById('feedInTariff');
+
+        // Štandardné rozmery
+        const STANDARD_LENGTH = 1.8;
+        const STANDARD_WIDTH = 1.134;
+        const MANUFACTURER_POWER = 0.438; // kWp (LONGi Hi-MO6 LR7-54HVB 438W)
+        const SPECIFIC_YIELD_BRATISLAVA = 1200; // kWh/kWp/rok
+
+        // Funkcia pre výpočet peak power
+        function calculate() {
+            const panelCount = parseInt(panelCountInput.value) || 1;
+            const efficiency = parseFloat(efficiencyInput.value) || 22.8;
+            const useCustom = useCustomCheckbox.checked;
+
+            const length = useCustom ?
+                (parseFloat(customLengthInput.value) || STANDARD_LENGTH) :
+                STANDARD_LENGTH;
+            const width = useCustom ?
+                (parseFloat(customWidthInput.value) || STANDARD_WIDTH) :
+                STANDARD_WIDTH;
+
+            const panelArea = length * width;
+            const totalArea = panelArea * panelCount;
+
+            // Peak power výpočet: 1 kW/m² × Plocha × Účinnosť / 100
+            const peakPowerPerPanel = (1 * panelArea * efficiency) / 100;
+            const totalPeakPower = peakPowerPerPanel * panelCount;
+
+            // Porovnanie s výrobcom
+            const difference = ((peakPowerPerPanel - MANUFACTURER_POWER) / MANUFACTURER_POWER * 100);
+
+            // Aktualizácia výsledkov
+            document.getElementById('singlePanelPower').textContent = peakPowerPerPanel.toFixed(3) + ' kWp';
+            document.getElementById('totalPower').textContent = totalPeakPower.toFixed(3) + ' kWp';
+            document.getElementById('totalPanelsDisplay').textContent = panelCount;
+
+            document.getElementById('panelArea').textContent = panelArea.toFixed(3) + ' m²';
+            document.getElementById('totalArea').textContent = totalArea.toFixed(3) + ' m²';
+            document.getElementById('efficiencyDisplay').textContent = efficiency + '%';
+
+            document.getElementById('formulaDisplay').textContent =
+                `1 × ${panelArea.toFixed(3)} × ${efficiency} / 100 = ${peakPowerPerPanel.toFixed(3)} kWp`;
+
+            document.getElementById('calculatedWatts').textContent =
+                `${(peakPowerPerPanel * 1000).toFixed(0)}W (${peakPowerPerPanel.toFixed(3)} kWp)`;
+
+            const differenceEl = document.getElementById('difference');
+            differenceEl.textContent = (difference > 0 ? '+' : '') + difference.toFixed(1) + '%';
+            differenceEl.className = difference > 0 ? 'positive' : 'negative';
+
+            document.getElementById('pvgisValue').textContent =
+                `Installed peak PV power: ${totalPeakPower.toFixed(3)} kWp`;
+            document.getElementById('pvgisPower').textContent = totalPeakPower.toFixed(3) + ' kWp';
+
+            // NEPREPOČÍTAVAJ automaticky ROI parametre - zachovaj manuálne zadané hodnoty
+            // Prepočítanie ROI
+            calculateROI();
+        }
+
+        // Funkcia pre výpočet ROI - S POKRYTÍM SPOTREBY
+        function calculateROI() {
+            const systemCost = parseFloat(systemCostInput.value) || 0;
+            const electricityPrice = parseFloat(electricityPriceInput.value) || 0;
+            const yearlyProduction = parseFloat(yearlyProductionInput.value) || 0;
+            const priceIncrease = parseFloat(priceIncreaseInput.value) / 100 || 0;
+            const degradation = parseFloat(degradationInput.value) / 100 || 0;
+            const maintenanceCost = parseFloat(maintenanceCostInput.value) || 0;
+            const annualConsumption = parseFloat(annualConsumptionInput.value) || 8000;
+            const feedInTariff = parseFloat(feedInTariffInput.value) || 0;
+
+            // ========== VÝPOČET POKRYTIA SPOTREBY ==========
+            const coveredConsumptionKwh = Math.min(yearlyProduction, annualConsumption);
+            const supplementalConsumptionKwh = Math.max(0, annualConsumption - yearlyProduction);
+            const excessProductionKwh = Math.max(0, yearlyProduction - annualConsumption);
+            const coveragePercent = (yearlyProduction / annualConsumption) * 100;
+            const productionConsumptionRatio = yearlyProduction / annualConsumption;
+
+            // Úspory z pokrytia spotreby (len na pokrytej časti)
+            const savingsFromCoverage = coveredConsumptionKwh * electricityPrice;
+
+            // Náklady na doplnkovú spotrebu (stále treba kúpiť z siete)
+            const gridCostSupplemental = supplementalConsumptionKwh * electricityPrice;
+
+            // Príjem z predaja prebytku
+            const feedInRevenueYear = excessProductionKwh * feedInTariff;
+
+            // Výpočty pre prvý rok
+            const firstYearSavings = savingsFromCoverage + feedInRevenueYear;
+            const firstYearProfit = firstYearSavings - maintenanceCost;
+            const netIncomeFirstYear = savingsFromCoverage + feedInRevenueYear - maintenanceCost;
+
+            // Zobrazenie pokrytia spotreby
+            document.getElementById('coveragePercentage').textContent = coveragePercent.toFixed(1) + '%';
+            document.getElementById('coveredConsumption').textContent = coveredConsumptionKwh.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+            document.getElementById('supplementalConsumption').textContent = supplementalConsumptionKwh.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+            document.getElementById('excessProduction').textContent = excessProductionKwh.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+
+            document.getElementById('savingsFromCoverage').textContent = savingsFromCoverage.toLocaleString('sk-SK', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('gridCostSupplemental').textContent = gridCostSupplemental.toLocaleString('sk-SK', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('feedInRevenue').textContent = feedInRevenueYear.toLocaleString('sk-SK', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('netIncomeFirstYear').textContent = netIncomeFirstYear.toLocaleString('sk-SK', { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + ' €';
+
+            // Analýza energetickej bilancie
+            document.getElementById('totalProductionDisplay').textContent = yearlyProduction.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+            document.getElementById('totalConsumptionDisplay').textContent = annualConsumption.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+            document.getElementById('productionConsumptionRatio').textContent = productionConsumptionRatio.toFixed(2);
+
+            document.getElementById('gridPurchased').textContent = supplementalConsumptionKwh.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+            document.getElementById('gridSold').textContent = excessProductionKwh.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+            const netGrid = supplementalConsumptionKwh - excessProductionKwh;
+            const netGridSign = netGrid > 0 ? '' : '-';
+            document.getElementById('netGrid').textContent = (netGrid > 0 ? '' : '-') + Math.abs(netGrid).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' kWh';
+
+            // Výpočet celkových úspor za 25 rokov S POKRYTÍM SPOTREBY
+            let totalSavings = 0;
+            let totalFeedInRevenue = 0;
+            let totalMaintenanceCosts = 0;
+            let cumulativeCost = systemCost;
+            let paybackTime = 0;
+            let isPayedBack = false;
+
+            // Rozloženie podľa rokov
+            let years1to5 = 0, years6to10 = 0, years11to15 = 0, years16to20 = 0, years21to25 = 0;
+
+            for (let year = 1; year <= 25; year++) {
+                // Degradácia výkonu panelov
+                const panelEfficiency = Math.pow(1 - degradation, year - 1);
+                const currentProduction = yearlyProduction * panelEfficiency;
+
+                // Nárast ceny elektriny
+                const currentElectricityPrice = electricityPrice * Math.pow(1 + priceIncrease, year - 1);
+
+                // ========== POKRYTIE SPOTREBY V ROKU ==========
+                const yearCoveredConsumption = Math.min(currentProduction, annualConsumption);
+                const yearSupplementalConsumption = Math.max(0, annualConsumption - currentProduction);
+                const yearExcessProduction = Math.max(0, currentProduction - annualConsumption);
+
+                // Úspory z pokrytia
+                const yearSavingsFromCoverage = yearCoveredConsumption * currentElectricityPrice;
+
+                // Príjem z predaja prebytku
+                const yearFeedInRevenue = yearExcessProduction * feedInTariff;
+
+                // Celkové úspory v roku (pokrytie + predaj prebytku)
+                const yearTotalIncome = yearSavingsFromCoverage + yearFeedInRevenue;
+
+                // Ročné náklady
+                const yearMaintenance = maintenanceCost * Math.pow(1.02, year - 1); // 2% inflácia údržby
+                const netYearSavings = yearTotalIncome - yearMaintenance;
+
+                totalSavings += yearSavingsFromCoverage;
+                totalFeedInRevenue += yearFeedInRevenue;
+                totalMaintenanceCosts += yearMaintenance;
+                cumulativeCost -= netYearSavings;
+
+                // Doba návratnosti - presnejší výpočet
+                if (!isPayedBack && cumulativeCost <= 0) {
+                    const prevCumulativeCost = cumulativeCost + netYearSavings;
+                    paybackTime = year - 1 + (prevCumulativeCost / netYearSavings);
+                    isPayedBack = true;
+                }
+
+                // Rozloženie podľa období
+                if (year >= 1 && year <= 5) years1to5 += netYearSavings;
+                else if (year >= 6 && year <= 10) years6to10 += netYearSavings;
+                else if (year >= 11 && year <= 15) years11to15 += netYearSavings;
+                else if (year >= 16 && year <= 20) years16to20 += netYearSavings;
+                else if (year >= 21 && year <= 25) years21to25 += netYearSavings;
+            }
+
+            const netProfit = (totalSavings + totalFeedInRevenue) - totalMaintenanceCosts - systemCost;
+            const totalROI = (netProfit / systemCost) * 100;
+
+            // Aktualizácia výsledkov s formátovaním
+            document.getElementById('firstYearSavings').textContent = firstYearSavings.toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+            document.getElementById('firstYearProfit').textContent = firstYearProfit.toLocaleString('sk-SK', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+            document.getElementById('paybackTime').textContent = isPayedBack ? paybackTime.toFixed(1) + ' rokov' : '> 25 rokov';
+            document.getElementById('totalROI').textContent = totalROI.toFixed(0) + '%';
+            document.getElementById('totalSavings').textContent = (totalSavings + totalFeedInRevenue).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('netProfit').textContent = netProfit.toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+
+            // Rozloženie podľa rokov (priemerné ročné hodnoty)
+            document.getElementById('years1to5').textContent = (years1to5 / 5).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('years6to10').textContent = (years6to10 / 5).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('years11to15').textContent = (years11to15 / 5).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('years16to20').textContent = (years16to20 / 5).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+            document.getElementById('years21to25').textContent = (years21to25 / 5).toLocaleString('sk-SK', { maximumFractionDigits: 0 }) + ' €';
+        }
+
+        // Event listenery pre peak power
+        panelCountInput.addEventListener('input', calculate);
+        efficiencyInput.addEventListener('input', calculate);
+        customLengthInput.addEventListener('input', calculate);
+        customWidthInput.addEventListener('input', calculate);
+
+        useCustomCheckbox.addEventListener('change', function () {
+            if (this.checked) {
+                customInputs.classList.add('active');
+            } else {
+                customInputs.classList.remove('active');
+            }
+            calculate();
+        });
+
+        // Event listenery pre ROI
+        systemCostInput.addEventListener('input', calculateROI);
+        electricityPriceInput.addEventListener('input', calculateROI);
+        yearlyProductionInput.addEventListener('input', calculateROI);
+        priceIncreaseInput.addEventListener('input', calculateROI);
+        degradationInput.addEventListener('input', calculateROI);
+        maintenanceCostInput.addEventListener('input', calculateROI);
+        annualConsumptionInput.addEventListener('input', calculateROI);
+        feedInTariffInput.addEventListener('input', calculateROI);
+
+        // Počiatočný výpočet
+        calculate();
+    </script>
+    </script>
+</body>
+
+</html>
